@@ -1,7 +1,7 @@
 import streamlit as st
 import requests
 import pandas as pd
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import plotly.express as px
 
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -24,7 +24,7 @@ def get_secret(key: str, default: str = "") -> str:
 API_URL = get_secret("API_URL", "https://etp-fastapi-service.onrender.com/api/v1/forecast")
 ETP_API_KEY = get_secret("ETP_API_KEY", "")
 DEFAULT_GEMINI_KEY = get_secret("GEMINI_API_KEY", "")
-GEMINI_MODEL = get_secret("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = get_secret("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 # ==========================================
 # 1. Core Engines & Caching
@@ -72,13 +72,18 @@ def query_tpa_rag(question: str, api_key: str):
     return answer, docs
 
 def get_historical_data(meter_id: str) -> pd.DataFrame:
-    now = datetime.now().replace(minute=0, second=0, microsecond=0)
-    base_map = {"M-001": 95.05, "M-002": 142.30, "M-003": 218.80}
-    b = base_map.get(meter_id, 95.05)
+    bkk_tz = timezone(timedelta(hours=7))
+    now = datetime.now(bkk_tz).replace(minute=0, second=0, microsecond=0, tzinfo=None)
+    profiles = {
+        "M-001": [95.05, 106.75, 114.69],  # โหลดขาขึ้น (Peak Ramp-up)
+        "M-002": [84.20, 89.50, 93.80],    # โหลดระดับกลาง (Steady Commercial)
+        "M-003": [108.40, 101.20, 96.50],  # โหลดขาลง (Off-Peak Ramp-down)
+    }
+    loads = profiles.get(meter_id, [95.05, 106.75, 114.69])
     return pd.DataFrame([
-        {"meter_id": meter_id, "timestamp": now - timedelta(hours=2), "load_kw": round(b, 2)},
-        {"meter_id": meter_id, "timestamp": now - timedelta(hours=1), "load_kw": round(b * 1.12, 2)},
-        {"meter_id": meter_id, "timestamp": now, "load_kw": round(b * 1.20, 2)}
+        {"meter_id": meter_id, "timestamp": now - timedelta(hours=2), "load_kw": loads[0]},
+        {"meter_id": meter_id, "timestamp": now - timedelta(hours=1), "load_kw": loads[1]},
+        {"meter_id": meter_id, "timestamp": now, "load_kw": loads[2]}
     ])
 
 # ==========================================
