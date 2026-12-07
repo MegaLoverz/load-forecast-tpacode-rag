@@ -1,0 +1,10 @@
+streamlit
+requests
+pandas
+plotly
+langchain-huggingface
+langchain-community
+langchain-google-genai
+langchain-core
+faiss-cpu
+sentence-transformers
