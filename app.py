@@ -13,7 +13,7 @@ from langchain_core.output_parsers import StrOutputParser
 # ==========================================
 # 0. Page & Secrets Configuration
 # ==========================================
-st.set_page_config(page_title="PEA ETP & TPA Platform", page_icon="⚡", layout="wide")
+st.set_page_config(page_title="Load Forecasting & TPA AI Assistant (PoC)", page_icon="⚡", layout="wide")
 
 def get_secret(key: str, default: str = "") -> str:
     try:
@@ -127,8 +127,9 @@ with st.sidebar:
 # ==========================================
 # 4. Main Layout & Multi-Tab
 # ==========================================
-st.title("⚡ PEA Enterprise Energy Trading Platform (ETP)")
-st.markdown("ต้นแบบแพลตฟอร์มบริหารจัดการการซื้อขายไฟฟ้า (TPA) พยากรณ์โหลดอัจฉริยะ และระบบสืบค้นระเบียบข้อบังคับด้วย AI")
+st.title("⚡ Load Forecasting & Thai TPA Code AI Assistant")
+st.markdown("Personal Proof-of-Concept (PoC): API-driven hourly load forecasting & clause-cited Thai TPA regulatory RAG assistant.")
+st.caption("ℹ️ Disclaimer: Independent personal prototype built with synthetic AMR load profiles and publicly available ERC Draft TPA Code hearing documents. Not an official utility system.")
 
 tab1, tab2 = st.tabs(["📈 Smart Load Forecasting", "🤖 TPA Code AI Assistant (RAG)"])
 
