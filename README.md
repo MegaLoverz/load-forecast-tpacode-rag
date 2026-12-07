@@ -1,6 +1,6 @@
 # Energy Trading Load Forecasting & TPA Regulatory AI Assistant (PoC)
 
-**Live Demo:** https://pea-etp-tpa-platform-megaloverz.streamlit.app/
+**Live Demo:** https://load-forecast-tpacode-rag.streamlit.app/
 
 A personal proof-of-concept (PoC) web application demonstrating how applied AI and API-driven forecasting can support Thailand’s transition toward Third Party Access (TPA) and Direct PPA energy markets.
 
